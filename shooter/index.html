@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Neon Spirit Hunt 360</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="gl-canvas"></canvas>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Дуговая подсветка краёв 10px -->
+  <div id="edge-left" class="edge-glow"></div>
+  <div id="edge-right" class="edge-glow"></div>
+
+  <!-- Белый прицел + круговой прогресс перезарядки -->
+  <div id="crosshair">
+    <div id="ch-reload"></div>
+    <div class="ch-ban"></div>
+    <span class="ch-line h"></span>
+    <span class="ch-line v"></span>
+    <span class="ch-ring"></span>
+  </div>
+
+  <!-- Верхний HUD -->
+  <div id="hud-top">
+    <div class="score-col">
+      <div class="stat-val" id="score">0</div>
+      <div class="stat-mult">x<span id="combo">1</span></div>
+    </div>
+
+    <div id="nixie-timer" aria-label="Время">60</div>
+
+    <div class="top-btns">
+      <button id="btn-sound" title="Звук">🔊</button>
+      <button id="btn-edit" title="Редактор спавна">✎</button>
+      <button id="btn-settings" title="Настройки">⚙</button>
+    </div>
+  </div>
+
+  <!-- Крупная обойма внизу -->
+  <div id="ammo-box" class="pos-right" title="Нажмите для перезарядки">
+    <div id="reload-bar"></div>
+    <div id="ammo-count">8 / 8</div>
+    <div id="ammo-slots"></div>
+  </div>
+
+  <!-- Панель редактора -->
+  <div id="editor-bar" class="hidden">
+    <span>Точек: <b id="spawn-count">0</b> (клик = добавить)</span>
+    <button id="btn-clear-spawns">Сброс</button>
+    <button id="btn-copy-json">JSON</button>
+  </div>
+
+  <!-- Стартовый / финальный экран -->
+  <div id="overlay" class="modal">
+    <div class="card">
+      <h1 id="modal-title">NEON SPIRIT 360</h1>
+      <p id="modal-desc">Наводи белый прицел свайпом — выстрел автоматический. Перезаряжай обойму вручную (2 сек)!</p>
+      <div id="final-stats" class="hidden">Итог: <b id="final-score">0</b></div>
+
+      <div class="settings-block">
+        <label>Формат сцены:</label>
+        <div class="pos-grid" id="mode-grid">
+          <button data-mode="3d" class="active">3D Сфера 360°</button>
+          <button data-mode="2d">2D</button>
+        </div>
+      </div>
+
+      <div class="settings-block">
+        <label>Обойма внизу:</label>
+        <div class="pos-grid" id="pos-grid">
+          <button data-pos="pos-left">↙ Слева</button>
+          <button data-pos="pos-right" class="active">↘ Справа</button>
+        </div>
+      </div>
+
+      <button id="btn-start" class="primary">ИГРАТЬ</button>
+    </div>
+  </div>
+
+  <script src="sfx.js"></script>
+  <script src="assets.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
