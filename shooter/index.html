@@ -10,11 +10,9 @@
   <canvas id="gl-canvas"></canvas>
   <canvas id="game-canvas"></canvas>
 
-  <!-- Дуговая подсветка краёв 10px -->
   <div id="edge-left" class="edge-glow"></div>
   <div id="edge-right" class="edge-glow"></div>
 
-  <!-- Белый прицел + круговой прогресс перезарядки -->
   <div id="crosshair">
     <div id="ch-reload"></div>
     <div class="ch-ban"></div>
@@ -27,59 +25,83 @@
   <div id="hud-top">
     <div class="score-col">
       <div class="stat-val" id="score">0</div>
-      <div class="stat-mult">x<span id="combo">1</span></div>
+      <div class="stat-sub"><span class="stat-mult">x<span id="combo">1</span></span> · Цель: <b id="goal-score">1200</b></div>
     </div>
 
-    <div id="nixie-timer" aria-label="Время">60</div>
+    <div id="nixie-timer" aria-label="Время">45</div>
 
     <div class="top-btns">
       <button id="btn-sound" title="Звук">🔊</button>
-      <button id="btn-edit" title="Редактор спавна">✎</button>
-      <button id="btn-settings" title="Настройки">⚙</button>
+      <button id="btn-edit" title="Точки спавна">✎</button>
+      <button id="btn-settings" title="Меню и Прокачка">⚙</button>
     </div>
   </div>
 
-  <!-- Крупная обойма внизу -->
-  <div id="ammo-box" class="pos-right" title="Нажмите для перезарядки">
+  <!-- Нижняя обойма -->
+  <div id="ammo-box" class="pos-right" title="Нажмите или ПКМ/Пробел">
     <div id="reload-bar"></div>
     <div id="ammo-count">8 / 8</div>
     <div id="ammo-slots"></div>
   </div>
 
-  <!-- Панель редактора -->
+  <!-- Панель точек спавна -->
   <div id="editor-bar" class="hidden">
-    <span>Точек: <b id="spawn-count">0</b> (клик = добавить)</span>
+    <span>Точек: <b id="spawn-count">0</b></span>
     <button id="btn-clear-spawns">Сброс</button>
     <button id="btn-copy-json">JSON</button>
   </div>
 
-  <!-- Стартовый / финальный экран -->
+  <!-- Главное меню / Итоги / Прокачка / Рейтинг -->
   <div id="overlay" class="modal">
     <div class="card">
-      <h1 id="modal-title">NEON SPIRIT 360</h1>
-      <p id="modal-desc">Наводи белый прицел свайпом — выстрел автоматический. Перезаряжай обойму вручную (2 сек)!</p>
-      <div id="final-stats" class="hidden">Итог: <b id="final-score">0</b></div>
+      <div class="card-head">
+        <h1 id="modal-title">NEON SPIRIT 360</h1>
+        <span id="diff-badge" class="badge">I. НЕОН</span>
+      </div>
 
+      <div id="result-banner" class="result-box hidden"></div>
+
+      <!-- Никнейм и Кошелёк очков -->
+      <div class="player-row">
+        <input id="player-name" type="text" maxlength="14" placeholder="Ваш никнейм">
+        <div class="wallet">Очки: <b id="wallet-pts">0</b></div>
+      </div>
+
+      <!-- Выбор уровня (1-5) -->
       <div class="settings-block">
-        <label>Формат сцены:</label>
+        <label>Выбор уровня (пройди все 5 для нового круга):</label>
+        <div class="lvl-grid" id="lvl-grid"></div>
+      </div>
+
+      <!-- Прокачка оружия -->
+      <div class="settings-block">
+        <label>Улучшение оружия (за накопленные очки):</label>
+        <div class="upg-list" id="upg-list"></div>
+      </div>
+
+      <!-- Формат и обойма -->
+      <div class="two-cols">
         <div class="pos-grid" id="mode-grid">
-          <button data-mode="3d" class="active">3D Сфера 360°</button>
+          <button data-mode="3d" class="active">3D 360°</button>
           <button data-mode="2d">2D</button>
         </div>
-      </div>
-
-      <div class="settings-block">
-        <label>Обойма внизу:</label>
         <div class="pos-grid" id="pos-grid">
-          <button data-pos="pos-left">↙ Слева</button>
-          <button data-pos="pos-right" class="active">↘ Справа</button>
+          <button data-pos="pos-left">↙ Обойма</button>
+          <button data-pos="pos-right" class="active">Обойма ↘</button>
         </div>
       </div>
 
-      <button id="btn-start" class="primary">ИГРАТЬ</button>
+      <!-- ТОП игроков -->
+      <div class="settings-block">
+        <label>Таблица лидеров (Рекорды):</label>
+        <div class="lb-list" id="lb-list"></div>
+      </div>
+
+      <button id="btn-start" class="primary">СТАРТ УРОВНЯ</button>
     </div>
   </div>
 
+  <script src="config.js"></script>
   <script src="sfx.js"></script>
   <script src="assets.js"></script>
   <script src="game.js"></script>
